@@ -1,0 +1,22 @@
+digraph CodeMentor {
+  graph [rankdir=TB, pad="0.2", nodesep="0.4", ranksep="0.35", bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, color="#64748B", fillcolor="#F1F5F9", margin="0.18,0.12"];
+  edge [fontname="Arial", fontsize=10, color="#64748B", arrowsize=.7];
+  start [shape=oval,label="Start",fillcolor="#E0E7FF",color="#6366F1"];
+  load [label="Load / upload documents"];
+  chunk [label="Clean text and split into chunks\nPreserve source metadata"];
+  embed [label="Generate embeddings\nStore normalized vectors in FAISS"];
+  question [shape=parallelogram,label="Enter programming question",fillcolor="#EEF2FF"];
+  retrieve [label="Embed question\nRetrieve top-k relevant passages"];
+  evidence [shape=diamond,label="Enough evidence?\nCosine ≥ threshold",fillcolor="#FEF3C7",color="#D97706"];
+  prompt [label="Build bounded context + prompt\nZero-shot or few-shot"];
+  gen [label="FLAN-T5 generates answer"];
+  verify [shape=diamond,label="Passes evidence\ncheck?", fillcolor="#FEF3C7",color="#D97706"];
+  display [shape=parallelogram,label="Display answer and citations\nShow retrieved passages",fillcolor="#DCFCE7",color="#16A34A"];
+  refuse [shape=parallelogram,label="Decline politely\nShow retrieved candidates",fillcolor="#FEE2E2",color="#DC2626"];
+  finish [shape=oval,label="End / next question",fillcolor="#E0E7FF",color="#6366F1"];
+  start -> load -> chunk -> embed -> question -> retrieve -> evidence;
+  evidence -> prompt [label="Yes"]; evidence -> refuse [label="No"];
+  prompt -> gen -> verify; verify -> display [label="Yes"]; verify -> refuse [label="No"];
+  display -> finish; refuse -> finish;
+}

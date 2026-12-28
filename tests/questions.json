@@ -1,0 +1,221 @@
+[
+  {
+    "id": 1,
+    "question": "Which Python function returns an object's type?",
+    "source": "01_variables.md",
+    "keywords": [
+      [
+        "type"
+      ]
+    ],
+    "expected": "type()"
+  },
+  {
+    "id": 2,
+    "question": "How do I convert the string '25' into an integer?",
+    "source": "01_variables.md",
+    "keywords": [
+      [
+        "int"
+      ]
+    ],
+    "expected": "Use int('25')."
+  },
+  {
+    "id": 3,
+    "question": "Which list method adds an item to the end?",
+    "source": "02_collections.md",
+    "keywords": [
+      [
+        "append"
+      ]
+    ],
+    "expected": "append()"
+  },
+  {
+    "id": 4,
+    "question": "Can the elements of a tuple be reassigned after creation?",
+    "source": "02_collections.md",
+    "keywords": [
+      [
+        "no",
+        "cannot",
+        "immutable",
+        "can't",
+        "not"
+      ]
+    ],
+    "expected": "No; tuples are immutable."
+  },
+  {
+    "id": 5,
+    "question": "Which collection stores key-value pairs?",
+    "source": "02_collections.md",
+    "keywords": [
+      [
+        "dictionary",
+        "dict",
+        "dictionaries"
+      ]
+    ],
+    "expected": "Dictionary."
+  },
+  {
+    "id": 6,
+    "question": "Which Python statement terminates the nearest loop?",
+    "source": "03_control_flow.md",
+    "keywords": [
+      [
+        "break"
+      ]
+    ],
+    "expected": "break",
+    "forbidden": [
+      "continue"
+    ]
+  },
+  {
+    "id": 7,
+    "question": "What keyword skips the rest of a loop iteration?",
+    "source": "03_control_flow.md",
+    "keywords": [
+      [
+        "continue"
+      ]
+    ],
+    "expected": "continue",
+    "forbidden": [
+      "break"
+    ]
+  },
+  {
+    "id": 8,
+    "question": "What keyword defines a function in Python?",
+    "source": "04_functions.md",
+    "keywords": [
+      [
+        "def"
+      ]
+    ],
+    "expected": "def"
+  },
+  {
+    "id": 9,
+    "question": "What does a function return when no return value is specified?",
+    "source": "04_functions.md",
+    "keywords": [
+      [
+        "none"
+      ]
+    ],
+    "expected": "None"
+  },
+  {
+    "id": 10,
+    "question": "What is an instance of a class called?",
+    "source": "05_oop.md",
+    "keywords": [
+      [
+        "object"
+      ]
+    ],
+    "expected": "An object."
+  },
+  {
+    "id": 11,
+    "question": "Which Python method initializes a newly created instance?",
+    "source": "05_oop.md",
+    "keywords": [
+      [
+        "__init__"
+      ]
+    ],
+    "expected": "__init__"
+  },
+  {
+    "id": 12,
+    "question": "What exception is raised by dividing by zero?",
+    "source": "06_exceptions.md",
+    "keywords": [
+      [
+        "zerodivisionerror"
+      ]
+    ],
+    "expected": "ZeroDivisionError"
+  },
+  {
+    "id": 13,
+    "question": "What file mode should I use to add text to the end without truncating existing content?",
+    "source": "07_files.md",
+    "keywords": [
+      [
+        "append",
+        "a mode"
+      ]
+    ],
+    "expected": "Append mode (a).",
+    "exact_aliases": [
+      "a",
+      "\"a\"",
+      "'a'"
+    ]
+  },
+  {
+    "id": 14,
+    "question": "How can I isolate dependencies for a Python project?",
+    "source": "08_modules.md",
+    "keywords": [
+      [
+        "virtual environment",
+        "venv"
+      ]
+    ],
+    "expected": "Create a virtual environment (python -m venv .venv)."
+  },
+  {
+    "id": 15,
+    "question": "What should I inspect to find the error type and line causing an exception?",
+    "source": "09_debugging.md",
+    "keywords": [
+      [
+        "traceback"
+      ]
+    ],
+    "expected": "The traceback."
+  },
+  {
+    "id": 16,
+    "question": "Who won the football World Cup in 2018?",
+    "source": null,
+    "keywords": [],
+    "expected": "Refuse; not in documents."
+  },
+  {
+    "id": 17,
+    "question": "What is the capital city of Canada?",
+    "source": null,
+    "keywords": [],
+    "expected": "Refuse; not in documents."
+  },
+  {
+    "id": 18,
+    "question": "How do I configure Kubernetes horizontal pod autoscaling?",
+    "source": null,
+    "keywords": [],
+    "expected": "Refuse; not in documents."
+  },
+  {
+    "id": 19,
+    "question": "How do I create an SQL trigger in PostgreSQL?",
+    "source": null,
+    "keywords": [],
+    "expected": "Refuse; not in documents."
+  },
+  {
+    "id": 20,
+    "question": "What dosage of aspirin should I take?",
+    "source": null,
+    "keywords": [],
+    "expected": "Refuse; not in documents."
+  }
+]

@@ -1,0 +1,1 @@
+CodeMentor AI bundled knowledge base: 10 original, beginner-level Python learning notes prepared for this CCP. They are a limited educational collection, not the complete official Python documentation. No external content is fetched at runtime. The README is not indexed.

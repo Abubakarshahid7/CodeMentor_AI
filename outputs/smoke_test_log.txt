@@ -1,0 +1,10 @@
+test_bundled_notes (__main__.TestDocuments.test_bundled_notes) ... ok
+test_docx_upload (__main__.TestDocuments.test_docx_upload) ... ok
+test_error_handling (__main__.TestDocuments.test_error_handling) ... ok
+test_pdf_upload (__main__.TestDocuments.test_pdf_upload) ... ok
+test_text_upload (__main__.TestDocuments.test_text_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.056s
+
+OK

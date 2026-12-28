@@ -1,0 +1,10 @@
+Verified actual document upload
+Captured 03_type_question.png
+Captured 04_list_question.png
+Captured 05_dictionary_question.png
+Captured 06_oop_question.png
+Captured 07_venv_question.png
+Captured 08_out_of_scope.png
+Captured all screenshots
+Verified out-of-scope refusal in UI
+Verified live UI benchmark: 40 responses

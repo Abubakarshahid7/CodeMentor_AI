@@ -1,0 +1,15 @@
+# Versions tested with Python 3.12 and CPU PyTorch 2.16.0.
+# Install CPU PyTorch first using instructions in README.md.
+# Linux (Streamlit Community Cloud, Python 3.12): CPU-only wheel, avoids the large CUDA build.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and python_version == "3.12"
+torch>=2.3,<3 ; sys_platform != "linux" or python_version != "3.12"
+transformers==4.57.6
+sentence-transformers==4.1.0
+sentencepiece==0.2.3
+faiss-cpu==1.16.1
+langchain-text-splitters==1.2.0
+streamlit==1.69.0
+numpy>=1.26,<3
+pandas>=2,<4
+pypdf==6.21.4
+python-docx==1.2.0
