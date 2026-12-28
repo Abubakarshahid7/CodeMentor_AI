@@ -5,6 +5,7 @@ import streamlit as st
 from data_loader import demo_files, load_documents
 from rag_engine import RAGAssistant, Settings, LLM_MODEL, EMBEDDING_MODEL, CONTEXT_LIMIT
 from evaluation import run_evaluation, summarize
+from explainer import explain, MAX_CHARS
 
 BASE = Path(__file__).resolve().parent
 st.set_page_config(page_title="CodeMentor AI", page_icon="⚡", layout="wide")
@@ -66,7 +67,7 @@ def show_result(result):
 with st.sidebar:
     st.title("⚡ CodeMentor AI")
     st.caption("Programming help · grounded RAG")
-    page = st.radio("Workspace", ["Chat", "Documents", "Evaluation", "How it works"],
+    page = st.radio("Workspace", ["Chat", "Explain code", "Documents", "Evaluation", "How it works"],
                     label_visibility="collapsed")
     st.divider()
     st.subheader("Model settings")
@@ -198,6 +199,23 @@ elif page == "Evaluation":
     else:
         st.warning("No saved results yet. Run the benchmark to calculate real metrics.")
     st.caption("Accuracy requires expected answer terms and correct citation; refusal accuracy uses five out-of-scope questions. Faithfulness is lexical overlap, not a guarantee of factual correctness. Timing excludes initial model download and warm-up.")
+
+elif page == "Explain code":
+    st.title("Explain code")
+    st.caption("Line-by-line explanation of Python code, written by fixed rules rather than the language model. "
+               "Your code is read, never run, so no output is predicted.")
+    code = st.text_area("Python code", height=260, max_chars=MAX_CHARS,
+                        placeholder="for n in range(3):\n    print(n)")
+    if st.button("Explain", type="primary"):
+        try:
+            steps = explain(code)
+        except ValueError as exc:
+            st.error(str(exc))
+        else:
+            for step in steps:
+                left, right = st.columns([1, 1])
+                left.code(step.code, language="python")
+                right.markdown(f"**Line {step.line}** · {step.text}")
 
 else:
     st.title("How the assistant works")

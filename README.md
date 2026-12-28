@@ -7,6 +7,7 @@ CodeMentor is a local, document-grounded Python programming question-answering a
 | File / folder | Purpose |
 |---|---|
 | app.py | Streamlit chat, documents, settings and evaluation interface |
+| explainer.py | Rule-based, line-by-line Python code explanations (code is never run) |
 | data_loader.py | PDF, DOCX, TXT, Markdown extraction; cleaning, chunking and source metadata |
 | rag_engine.py | SentenceTransformer embeddings, FAISS, prompts, token counting, LLM generation and checks |
 | evaluation.py | 20-question benchmark, prompt comparison and CSV output |
@@ -40,6 +41,7 @@ For Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python` (u
 1. The app starts with the bundled Python notes.
 2. On **Documents**, upload PDF, DOCX, TXT or MD files (max 10 MB per file); keep existing notes or replace the index. Scanned PDFs need OCR, which is not included.
 3. In **Chat**, ask a question. View the answer, citation number, retrieved passage, cosine score, token counts and response time.
+On **Explain code**, paste Python code for a line-by-line explanation. It uses Python's parser and fixed rules, not the language model, and never runs the code.
 4. Use sidebar controls for zero-shot / few-shot prompting, temperature, maximum generated tokens, retrieval k and evidence threshold.
 5. Try an unrelated question: "What is the capital city of Canada?"
 6. On **Evaluation**, run the complete 20-question benchmark with each prompt. The benchmark always uses the bundled notes; private uploads are excluded. The interface can export CSV.
