@@ -4,6 +4,7 @@ from functools import lru_cache
 from time import perf_counter
 import os
 import re
+import threading
 import numpy as np
 import faiss
 import torch
@@ -33,17 +34,29 @@ def support_ratio(answer, evidence):
     tokens = words(answer)
     return len(tokens & words(evidence)) / max(1, len(tokens))
 
-@lru_cache(maxsize=1)
-def embedding_model():
-    return SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+# Model loading is not thread-safe, and Streamlit runs each visitor in its own thread.
+# lru_cache alone lets simultaneous first calls load at once ("meta tensor" error).
+_LOAD_LOCK = threading.Lock()
 
 @lru_cache(maxsize=1)
-def language_model():
+def _load_embedding_model():
+    return SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+
+def embedding_model():
+    with _LOAD_LOCK:
+        return _load_embedding_model()
+
+@lru_cache(maxsize=1)
+def _load_language_model():
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     tokenizer = AutoTokenizer.from_pretrained(LLM_MODEL)
     model = AutoModelForSeq2SeqLM.from_pretrained(LLM_MODEL)
     model.eval()
     return tokenizer, model
+
+def language_model():
+    with _LOAD_LOCK:
+        return _load_language_model()
 
 @dataclass
 class Settings:
