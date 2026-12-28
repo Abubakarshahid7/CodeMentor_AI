@@ -103,13 +103,14 @@ if page == "Chat":
     sample = None
     if not st.session_state.messages:
         st.markdown("Try an example or type a question below.")
-        x,y,z = st.columns(3)
-        if x.button("What is a dictionary?", width="stretch"):
-            sample = "Which collection stores key-value pairs?"
-        if y.button("How do loops work?", width="stretch"):
-            sample = "Which Python statement terminates the nearest loop?"
-        if z.button("Handling errors", width="stretch"):
-            sample = "What exception is raised by dividing by zero?"
+        examples = (
+            "Which collection stores key-value pairs?",
+            "Which Python statement terminates the nearest loop?",
+            "What exception is raised by dividing by zero?",
+        )
+        for column, example in zip(st.columns(len(examples)), examples):
+            if column.button(example, width="stretch"):
+                sample = example
     for q,r in st.session_state.messages:
         with st.chat_message("user"):
             st.write(q)
